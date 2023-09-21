@@ -1,14 +1,12 @@
-Welcome to the Back-End-Bank-Project wiki!
-
-## 1. Introduction
+### 1. Introduction
 This is the back end of the IE Bank system. The back end supports five different commands; it supports to get the information relating a user, supports the creation of a user, the query for a specific user via their account id, the ability to update the information relating to an account based on their account id, as well as the ability to delete a account via their account id. With this project, we are not only implementing this functionality, but also adding a country field to the account, to have even more information about them.
 
-## 2. Constrains
+### 2. Constrains
 * The back end of the project is designed inside of a Flask application, which entails the project being Python based.
 * The project is set to use an PostgreSQL database.
 
-## 3. General System Description
-### 3.1 System
+### 3. General System Description
+#### 3.1 System
 The system was built using a Flask web framework, which is used to handle the logins to the system, as well as the as giving us the ability to send different requests to the system, depending on what we want to do specifically. On top of this, the system uses several libraries to enhance its capabilities, such as Flask, Flask-Cors, Flask-SQLAlchemy, psycopg2, python-dotenv, SQLAlchemy, pytest, and pytest-cov, as seen in the requirements.txt file
 
 ### 3.2 System Architecture design
