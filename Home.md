@@ -6,7 +6,7 @@ This is the back end of the IE Bank system. The back end supports five different
 * The project is set to use an PostgreSQL database.
 
 ### 3. General System Description
-3.1 System
+> 3.1 System
 The system was built using a Flask web framework, which is used to handle the logins to the system, as well as the as giving us the ability to send different requests to the system, depending on what we want to do specifically. On top of this, the system uses several libraries to enhance its capabilities, such as Flask, Flask-Cors, Flask-SQLAlchemy, psycopg2, python-dotenv, SQLAlchemy, pytest, and pytest-cov, as seen in the requirements.txt file
 
 ### 3.2 System Architecture design
