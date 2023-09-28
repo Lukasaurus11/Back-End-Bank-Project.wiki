@@ -4,6 +4,7 @@ This is the back end of the IE Bank system. The back end supports five different
 ### 2. Constrains
 * The back end of the project is designed inside of a Flask application, which entails the project being Python based.
 * The project is set to use an PostgreSQL database.
+* The project is to be delivered on 
 
 ### 3. General System Description
 #### 3.1 System
@@ -21,9 +22,18 @@ The system itself follows a modular architecture, following the principles of RE
 * User Acceptance Environment;
 
 ### 4. Functional requirements
-5. Interface requirements
-6. Non-functional requirements
-6.1 System maintenance and support
+* The system supports the addition of new users to the system
+* The system supports to query for a specific user given its UID
+* The system supports the update of a specific user given its UID
+* The system supports the deletion of a specific user from the system given its UID
+
+### 5. Interface requirements
+The system supports two interfaces; one for the system administrator and one for the user. The interface for the user allows them to just see their account. The administrator interface allows him to see all of the account in the system, as well as allowing them to modify them or delete them as necessary.
+
+### 6. Non-functional requirements
+### 6.1 System maintenance and support
+
+
 7. Software modelling
 7.1 Use Case and Sequential model
 7.2 Class model
