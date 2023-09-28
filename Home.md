@@ -4,7 +4,7 @@ This is the back end of the IE Bank system. The back end supports five different
 ### 2. Constrains
 * The back end of the project is designed inside of a Flask application, which entails the project being Python based.
 * The project is set to use an PostgreSQL database.
-* The project is to be delivered on 
+* The project is to be delivered on (date here)
 
 ### 3. General System Description
 #### 3.1 System
@@ -32,9 +32,9 @@ The system supports two interfaces; one for the system administrator and one for
 
 ### 6. Non-functional requirements
 ### 6.1 System maintenance and support
+The maintenance of the system will consist in bug fixing any problems that be discovered when the system will be deployed. As for the support the application will be supported to add any new features as requested.
 
-
-7. Software modelling
+### 7. Software modelling
 7.1 Use Case and Sequential model
 7.2 Class model
 7.3 Database modelling
