@@ -90,14 +90,51 @@ The application follows a CI/CD (Continuous Integration / Continuous Deployment)
 ### 7.1 Use Case and Sequential model
 #### Access to the Home Page:
 | **Attribute** | **Description** |
-| ------------- | --------------- |
-| Use Case | Title |
-| Summary | Text |
-| Basic Flow | 1. |
-| Postconditions | The user sees the homepage |
+| ------------- | ----------------|
+| Use Case | Access to the home page. |
+| Summary | The users accesses the IE Bank Homepage, where the user can then go to the skull component, or the accounts component. |
+| Basic Flow | 1. The user opens and loads the application.<br>2. If the user clicks on the Skull component.<br>2.1 The information about the database is loaded into the website.<br><br>3. If the user clicks on the Accounts component.<br>3.1 The system fetches all of the information about the users via its API.<br>3.2 All of the users present in the database will be displayed to the user. |
+| Postconditions | The user sees the homepage. |
 
+#### Add new account:
+| **Attribute** | **Description** |
+| ------------- | ----------------|
+| Use Case | Adding new accounts to the system |
+| Summary | The user adds a new account to the bank system with all the required information |
+| Basic Flow | 1. Inside of the accounts page the user clicks on the add account component.<br>2. The frontend shows a form for the user to fill.<br>3. Once the form is filled the frontend sends the request to create a new user to the backend via its API.<br>4. The backend responds with the corresponding code for the successful addition of the user.<br>5. The frontend sends a new call to the backend to fetch all users inside of it.<br>6. The frontend received the new information and displays all the users accordingly. |
+| Postconditions | The new account is added into the system and displayed accordingly. |
 
-7.2 Class model
-7.3 Database modelling
-8. Software Quality Assurance (SQA) requirements
-8.1 Test plan
+#### Editing an Accounts Name:
+| **Attribute** | **Description** |
+| ------------- | ----------------|
+| Use Case | Editing the name of an existing account |
+| Summary | The user is able to edit the account name of an existing account |
+| Basic Flow | 1. The user clicks on the edit component on an already existing account.<br>2. A form is provided to the user to edit the name.<br> 3. The user supplies a new name for that user and clicks on the update component.<br>4. Validation is in place to see if the new name provided is valid.<br>5. If the name provided is valid, the frontend updates the name automatically and sends a request to the backend.<br> 6. The backend via the API calls updates the name. |
+| Postconditions | The name of account is modified and updated.|
+
+### 7.2 Class model
+The class model provides more insight into our only current class inside of the application which refers to the **Account** class. As seen on the image below the image has 6 different attributes which are:
+* Account_name
+* Account_country
+* Account_number
+* Account_balance
+* Account_currency
+* Account_status
+
+Its important to note that the account_number is a 20 length int composed of random numbers, which ensures that each account will have a random value.
+
+![account_schema](https://github.com/Lukasaurus11/Back-End-Bank-Project/assets/86990026/74fb3fee-8286-43cf-9995-2c12fe9c1d45)
+
+### 7.3 Database modelling
+The database modelling, based on this projects is pretty simple. We have 1 main table to store the accounts, with the same attributes as discussed above, which are:
+* Account_name
+* Account_country
+* Account_number
+* Account_balance
+* Account_currency
+* Account_status
+Due to the simplicity of the model, and it coming out to be very similar as the image shown above for the Account class no image will be provided.
+
+## 8. Software Quality Assurance (SQA) requirements
+### 8.1 Test plan
+The testing plan refers to aligns with the requirements mentioned above for the development of the application.  
