@@ -83,8 +83,20 @@ The application follows a CI/CD (Continuous Integration / Continuous Deployment)
 1. Regular Updates: Throughout the development of the newly different requirements, the system will undergo different maintenances on the different repositories to ensure functionalities and compatibility on the different components of the application.
 2. Monitoring: Thanks to the use of Azure Application Insights and Azure Monitor, there will be real-time monitoring for the application, notifying the user based on different thresholds about different factors, such as website traffic. 
 
+#### Support Requirements
+1. Documentation: Comprehensive documentation is provided and maintained to provide clear instructions on how to start developing the add on external environments, and well with functionality problems.
+
 ## 7. Software modelling
-7.1 Use Case and Sequential model
+### 7.1 Use Case and Sequential model
+#### Access to the Home Page:
+| **Attribute** | **Description** |
+| ------------- | --------------- |
+| Use Case | Title |
+| Summary | Text |
+| Basic Flow | 1. |
+| Postconditions | The user sees the homepage |
+
+
 7.2 Class model
 7.3 Database modelling
 8. Software Quality Assurance (SQA) requirements
