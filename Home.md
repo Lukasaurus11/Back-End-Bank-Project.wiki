@@ -1,14 +1,19 @@
 ### 1. Introduction
-This is the back end of the IE Bank system. The back end supports five different commands; it supports to get the information relating a user, supports the creation of a user, the query for a specific user via their account id, the ability to update the information relating to an account based on their account id, as well as the ability to delete a account via their account id. With this project, we are not only implementing this functionality, but also adding a country field to the account, to have even more information about them.
+This is the SRS for the IE Bank System. The software supports five different commands; it supports to get the information relating a user, supports the creation of a user, the query for a specific user via their account id, the ability to update the information relating to an account based on their account id, as well as the ability to delete a account via their account id. With this project, we are not only implementing this functionality, but also adding a country field to the account, to have even more information about them.
+
+On top of this the project now supports a User Acceptance Testing (or UAT) Environment. This environment refers to a replica of the production environment for testing new features, before something goes directly into production. The backend also supports application monitoring with Azure App Monitor, checking for each API call. This is implements top keep track of application performance, giving up insight to scale the app if necessary, based on user activity. Finally the application also supports the use of GitHub workflows for version control. This is implemented for more efficient deployment.
 
 ### 2. Constrains
 * The back end of the project is designed inside of a Flask application, which entails the project being Python based.
 * The project is set to use an PostgreSQL database.
-* The project is to be delivered on (date here)
+* The project is to be delivered on October 15th 2023 at 11:59pm
+* The project is set to exist inside of an Azure resource group, having to adhere to the budget constraints it has.
 
 ### 3. General System Description
 #### 3.1 System
-The system was built using a Flask web framework, which is used to handle the logins to the system, as well as the as giving us the ability to send different requests to the system, depending on what we want to do specifically. On top of this, the system uses several libraries to enhance its capabilities, such as Flask, Flask-Cors, Flask-SQLAlchemy, psycopg2, python-dotenv, SQLAlchemy, pytest, and pytest-cov, as seen in the requirements.txt file
+The system was built using a Flask web framework, which is used to handle the logins to the system, as well as the as giving us the ability to send different requests to the system, depending on what we want to do specifically. On top of this, the system uses several libraries to enhance its capabilities, such as Flask, Flask-Cors, Flask-SQLAlchemy, psycopg2, python-dotenv, SQLAlchemy, pytest, pytest-cov, and appinsights as seen in the requirements.txt file
+
+To store the data the system uses a PostgreSQL database, which provides an all persistent data store, which allows us to store the users name, account number, balance, country, id, the account status as well as the date when the account was created.
 
 #### 3.2 System Architecture design
 The system itself follows a modular architecture, following the principles of RESTful API design. It has four main components;
@@ -18,8 +23,16 @@ The system itself follows a modular architecture, following the principles of RE
 * Testing; For testing the system uses the pytest framework. This allows us to do unit testing. With the pytest-cov framework we also  get coverage analysis for insightful info.
 
 #### 3.3 Release strategy & environments design
-* Development Environment;
-* User Acceptance Environment;
+##### Release Strategy:
+The application follows a CI/CD (Continuous Integration / Continuous Deployment) model, all using GitHub actions. This facilitates the process of having the most updated resources be deployed to the Azure cloud, since any code changes that are pushed will also update the azure resources. There are 3 main points for the release strategy;
+1. Development phase: Code is developed, implementing new features, creating new branches for their work, which are then submitted via a pull request.
+2. Code Review: For the code to pass to the next stage there is a pull request review so that all of the changes are accepted by a verified user, as well as the code having to go through different automated tests.
+3. Deployment: The workflows are built so that any changes made in the different branches are then merged to the main branch, and are then deployed to the Azure Cloud.
+
+##### Environments:
+* Local Environment: The purpose its for developing different features locally.
+* Development Environment: The purpose is to deploy code to cloud in a restricted size.
+* User Acceptance Environment: The purpose is to test the application on a production-like level without it reaching actual users. One of the key differentiators is that it uses more powerful Azure resources than the Development Environment.
 
 ### 4. Functional requirements
 * The system supports the addition of new users to the system
