@@ -51,16 +51,37 @@ The application follows a CI/CD (Continuous Integration / Continuous Deployment)
 
 ### Input Validation
 1. Account Fields: 
-* Account creation: the name, currency and country fields all have to be filled, with the currency field only accepting $ or € as valid inputs for the account to be created
-* Account edit: When editing an account username, the name has to have a minimum length of one character for the update to go through.
-2. 
+    * Account creation: the name, currency and country fields all have to be filled, with the currency field only accepting $ or € as valid inputs for the account to be created
+    * Account edit: When editing an account username, the name has to have a minimum length of one character for the update to go through.
+2. HTTP Requests:
+    * The system only accepts GET, POST, PUT and DELETE requests, each of them linked with a different functionality.
+
+### Processing Requirements
+   * Database Operations: The PostgreSQL database will handle operations of read, create, update and delete for the different actions in relation to the users.
+   * Error Handling: Proper error messages should be displayed as necessary when an operation fails to complete.
+
+### Outputs
+   * Account Information: Corresponding account information will be displayed as requested.
+   * Error Messages: Corresponding error messages will be displayed as necessary.
 
 ## 5. Interface requirements
-The system supports two interfaces; one for the system administrator and one for the user. The interface for the user allows them to just see their account. The administrator interface allows him to see all of the account in the system, as well as allowing them to modify them or delete them as necessary.
+### Main Interfaces
+1. Web User Interface
+    * Primary interface for the users to interact with the application. Built using Vue, and styled using CSS. Allows the user to the different information about the different accounts.
+2. RESTful API
+    * The backend API serves are the bridge between the backend and the frontend to gather all the necessary information. The APIs are in charge of handling the different requests and responses for the different functionalities when dealing with accounts, all done through Flask, and SQLAlchemy.
+3. Database Interface
+    * The backend interacts directly with the PostgreSQL database directly to perform the read, update, create and delete operations mentioned before.
+4. Azure Cloud Interface
+    * All of the resources that the application needs to work are hosted directly in Azure, which then allow us to manage them as necessary via the Azure CLI or the Azure portal itself.
+5. GitHub Interface
+    * All of the corresponding code to work on the application is hosted in GitHub, divided into three different repositories, all properly named with the part they host. On top of this it provides us with version control, code reviews and automated deployment via the GitHub Workflows, under the actions tab.
 
 ## 6. Non-functional requirements
 ### 6.1 System maintenance and support
-The maintenance of the system will consist in bug fixing any problems that be discovered when the system will be deployed. As for the support the application will be supported to add any new features as requested.
+#### Maintenance Requirements
+1. Regular Updates: Throughout the development of the newly different requirements, the system will undergo different maintenances on the different repositories to ensure functionalities and compatibility on the different components of the application.
+2. Monitoring: Thanks to the use of Azure Application Insights and Azure Monitor, there will be real-time monitoring for the application, notifying the user based on different thresholds about different factors, such as website traffic. 
 
 ## 7. Software modelling
 7.1 Use Case and Sequential model
