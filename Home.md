@@ -137,4 +137,36 @@ Due to the simplicity of the model, and it coming out to be very similar as the 
 
 ## 8. Software Quality Assurance (SQA) requirements
 ### 8.1 Test plan
-The testing plan refers to aligns with the requirements mentioned above for the development of the application.  
+The testing plan refers to aligns with the requirements mentioned above for the development of the application. The goal with the tests is to ensure quality as well as reliability across the new features designed for the application. There were two main approaches for the testing on this project, consisting of Unit tests and Functional tests. By Unit tests we refer to our ability to test the different attributes inside of the our Account class, while the Functional tests refer to our testing based on the different routes that our system provides, making sure that they return the corresponding codes, when executed correctly. This tests run automatically when executing the workflow for the backend to make sure that the system will be able to perform correctly when retrieving, storing or updating information.
+
+#### Newly Added Tests
+#### Functional Tests Added:
+1. Delete Account Test:
+    * Description: We are checking if the delete function works correctly, as well as returning the corresponding response code.
+    * Steps:
+        * Given a Flask application
+        * When the '/accounts' page is deleted (DELETE)
+        * Then check the response is valid, receiving a 200 response code.
+
+2. Getting an Account by its ID:
+    * Description: We are checking if we can retrieve an account successfully given its ID.
+    * Steps:
+        * Given a Flask application
+        * When the '/accounts' page is requested (GET)
+        * Then check the response is valid, receiving a 200 response code.
+
+#### Unit Tests Added:
+1. Testing the account repr attribute:
+    * Description: Each account has the attribute repr, which calls an event on the account that it was triggered, giving us the account id where it came from
+    * Steps:
+        * Given a Flask application
+        * When a new Account is created
+        * Then check the __repr__ method is define correctly
+
+2. Testing the account deactivate attribute:
+    * Description: We are checking if the method to deactivate an account works correctly.
+    * Steps:
+        * Given a Flask application
+        * When a new Account is created
+        * Then check the __deactivate__ method is define correctly
+
