@@ -35,10 +35,18 @@ The application follows a CI/CD (Continuous Integration / Continuous Deployment)
 * User Acceptance Environment: The purpose is to test the application on a production-like level without it reaching actual users. One of the key differentiators is that it uses more powerful Azure resources than the Development Environment.
 
 ## 4. Functional requirements
-* The system supports the addition of new users to the system
-* The system supports to query for a specific user given its UID
-* The system supports the update of a specific user given its UID
-* The system supports the deletion of a specific user from the system given its UID
+### Current Features
+* The system supports the addition of new users to the system.
+* The system supports to query for a specific user given its UID.
+* The system supports the update of a specific user given its UID.
+* The system supports the deletion of a specific user from the system given its UID.
+
+### New Features
+* The addition of a Home Page greeting the users upon loading up the site.
+* A country field parameter added to all of the accounts.
+
+### Sources of Inputs
+
 
 ## 5. Interface requirements
 The system supports two interfaces; one for the system administrator and one for the user. The interface for the user allows them to just see their account. The administrator interface allows him to see all of the account in the system, as well as allowing them to modify them or delete them as necessary.
