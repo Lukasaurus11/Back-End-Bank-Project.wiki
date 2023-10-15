@@ -50,10 +50,10 @@ The application follows a CI/CD (Continuous Integration / Continuous Deployment)
 * API Calls: Backend API endpoints to interact with the database.
 
 ### Input Validation
-* Account Fields: 
-** Account creation: the name, currency and country fields all have to be filled, with the currency field only accepting $ or € as valid inputs for the account to be created
-** Account edit: When editing an account username, the name has to have a minimum length of one character for the update to go through.
-* 
+1. Account Fields: 
+* Account creation: the name, currency and country fields all have to be filled, with the currency field only accepting $ or € as valid inputs for the account to be created
+* Account edit: When editing an account username, the name has to have a minimum length of one character for the update to go through.
+2. 
 
 ## 5. Interface requirements
 The system supports two interfaces; one for the system administrator and one for the user. The interface for the user allows them to just see their account. The administrator interface allows him to see all of the account in the system, as well as allowing them to modify them or delete them as necessary.
