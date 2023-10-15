@@ -27,16 +27,23 @@ In summary what this project aims to do is to improve the IE Bank System, making
 
 ## 3. General System Description
 ### 3.1 System
-The system was built using a Flask web framework, which is used to handle the logins to the system, as well as the as giving us the ability to send different requests to the system, depending on what we want to do specifically. On top of this, the system uses several libraries to enhance its capabilities, such as Flask, Flask-Cors, Flask-SQLAlchemy, psycopg2, python-dotenv, SQLAlchemy, pytest, pytest-cov, and appinsights as seen in the requirements.txt file
-
-To store the data the system uses a PostgreSQL database, which provides an all persistent data store, which allows us to store the users name, account number, balance, country, id, the account status as well as the date when the account was created.
+The IE Bank application is designed not to be a self-contained system, but to use different resources from different places. The way the system is designed allows it to interact with different systems such a PostgreSQL database, the Azure Cloud Platform to check for its resources, and more.
+#### Components
+* Frontend: built with Vue.js as mentioned before it allows the user to interact with the different services inside of the application.
+* Backend: built in Python, using mainly Flask, it manages the API calls that the frontend sends to the database, by exposing the different RESTful APIs.
+* Database: a PostgreSQL database used for persistent data storage
+* Azure Cloud Platform: used for hosting our different resources, as well as providing us with insightful info on how this resources might be doing.
+* GitHub: provides a code storage for all of our code, as well as allowing us to have automated deployment via the workflows.
 
 ### 3.2 System Architecture design
-The system itself follows a modular architecture, following the principles of RESTful API design. It has four main components;
+For the backend, the system itself follows a modular architecture, following the principles of RESTful API design. It has four main components;
 * Flask Application; It is the main component of the back end system, being able to handle HTTP requests.
 * Database; The database of the project is a PostgreSQL database, which is then interacted with via the Flask-SQLAchemy via the psycopg2 library. This is what allows our data to be persistent once stored.
 * Configuration; we use the python-dotenv, which allows the system to load environment variables, settings and secrets.
 * Testing; For testing the system uses the pytest framework. This allows us to do unit testing. With the pytest-cov framework we also  get coverage analysis for insightful info.
+
+Below it will be provided a high level diagram showing how all of the components interact.
+![Relation Map](https://github.com/Lukasaurus11/Back-End-Bank-Project/assets/86990026/03ebc2b5-93fe-4d07-bc91-fdeb378aeb8b)
 
 ### 3.3 Release strategy & environments design
 #### Release Strategy:
