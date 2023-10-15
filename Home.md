@@ -1,13 +1,29 @@
 ## 1. Introduction
-This is the SRS for the IE Bank System. The software supports five different commands; it supports to get the information relating a user, supports the creation of a user, the query for a specific user via their account id, the ability to update the information relating to an account based on their account id, as well as the ability to delete a account via their account id. With this project, we are not only implementing this functionality, but also adding a country field to the account, to have even more information about them.
+This is the SRS of the IE Bank Application system, which corresponds to documentation which the system did not previously have, but also adds new features as requested. The current system lacks the ability to safely store users inside for persistent information store, a homepage to welcome the users of set app, or the ability to scale based on necessity.
+### Important features Added:
+* A Home Page to greet the users each time the application is launched, with the possibility to go different components around the application.
+* A country field which we can then use to segment the customers as needed, as well as always having more information about them.
+* A UAT (User Acceptance Testing) Environment, which mirrors the production environment for testing new features before they would go into a fully production setting
+* Monitoring with Azure Monitor and Application Insights, which allow us to be more clearly what is going on on the different parts of the website.
+* GitHub Actions, which allow us to implement a more automate branch based workflow which leads to more efficient code management and more productivity.
 
-On top of this the project now supports a User Acceptance Testing (or UAT) Environment. This environment refers to a replica of the production environment for testing new features, before something goes directly into production. The backend also supports application monitoring with Azure App Monitor, checking for each API call. This is implements top keep track of application performance, giving up insight to scale the app if necessary, based on user activity. Finally the application also supports the use of GitHub workflows for version control. This is implemented for more efficient deployment.
+In summary what this project aims to do is to improve the IE Bank System, making it more reliable, easier to manage, introduce new features to it, optimizing workflows and fix any problems that it might have. 
 
 ## 2. Constrains
-* The back end of the project is designed inside of a Flask application, which entails the project being Python based.
-* The project is set to use an PostgreSQL database.
-* The project is to be delivered on October 15th 2023 at 11:59pm
-* The project is set to exist inside of an Azure resource group, having to adhere to the budget constraints it has.
+* Standard Constrains
+    * The resources are deployed on Microsoft Azure. This limits us to adhere to Azure's schemas for deploying resources as well their best practices for cloud-native applications. GitHub Actions will be the ones deploying to the Azure Cloud, having a specific format to follow.
+* Time Constrains & Budget Constrains
+    * The project is set to be delivered on October 15th at 11:59pm. We are also limited by the resource group assigned to the developers.
+* Required Tools
+    * The project is built using different technologies, depending on the part of the application we are working on.
+    * Backend:
+        * Built with Python, more specifically the Flask Framework, as well a PostgreSQL database used for persistent data storage.
+    * Frontend:
+        * Built with Vue.js for building the different webpages served to the user, as well as handling requests to the backend.
+    * Infrastructure:
+        * Using bicep technologies to be able to deploy the necessary resources to Azure
+    * On top of this we also have GitHub to store all of the code developed for the application, and GitHub actions to automate the resource creating and deployment to Azure.
+    * Azure will be the cloud platform used to host our resources as mentioned before.
 
 ## 3. General System Description
 ### 3.1 System
